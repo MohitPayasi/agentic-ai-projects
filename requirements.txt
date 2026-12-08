@@ -5,4 +5,5 @@
 # python-dotenv
 streamlit>=1.40.0
 langchain-groq
+langgraph
 
