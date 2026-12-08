@@ -1,0 +1,5 @@
+# Add project dependencies below, for example:
+# langgraph
+# langchain
+# langchain-core
+# python-dotenv
