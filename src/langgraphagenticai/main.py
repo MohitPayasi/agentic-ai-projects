@@ -6,6 +6,7 @@ from src.langgraphagenticai.ui.streamlitui.loadui import loadstreamlitui
 def load_langgraph_agentiai_app():
     """
     Loads and initializes the LangGraph Agentic AI app in the Streamlit UI.
+    
     """
     # LOAD UI
     UI = loadstreamlitui()

@@ -2,12 +2,12 @@
     "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
     "editor.inlineSuggest.enabled": false,
     "editor.quickSuggestions": {
-        "other": "off",
+        "other": "on",
         "comments": "off",
         "strings": "off"
     },
-    "editor.suggestOnTriggerCharacters": false,
-    "editor.acceptSuggestionOnEnter": "off",
-    "editor.tabCompletion": "off",
-    "editor.wordBasedSuggestions": "off"
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    "editor.snippetSuggestions": "none",
+    "editor.suggest.showSnippets": false
 }
