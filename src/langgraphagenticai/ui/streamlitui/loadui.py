@@ -23,6 +23,9 @@ class loadstreamlitui:
                     st.warning("Please provide api key")
                     
             self.user_controls['Selected_Usecase']=st.selectbox("Select Usecase",options=usecase_options)
+
+
+        return self.user_controls
         
             
             
