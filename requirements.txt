@@ -6,4 +6,6 @@
 streamlit>=1.40.0
 langchain-groq
 langgraph
+langchain-community
+tavily-python
 

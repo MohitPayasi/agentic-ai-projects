@@ -1,6 +1,4 @@
 
-
-
 from src.langgraphagenticai.state.state import State
 
 class basic_chatbot_node:
@@ -10,8 +8,6 @@ class basic_chatbot_node:
 
 
     def process(self,state:State)->dict:
-
-        
 
         return {'messages':self.llm.invoke(state['messages'])}
 
