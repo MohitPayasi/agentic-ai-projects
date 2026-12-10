@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 from src.langgraphagenticai.ui.uiconfig import Config
 
@@ -33,6 +34,8 @@ class loadstreamlitui:
                 )
                 if not self.user_controls['TAVELY_API_KEY']:
                     st.warning("Please provide Tavely API Key")
+                else:
+                    os.environ["TAVILY_API_KEY"] = self.user_controls['TAVELY_API_KEY']
                 
 
         return self.user_controls

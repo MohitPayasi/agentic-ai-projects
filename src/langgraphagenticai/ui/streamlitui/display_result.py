@@ -1,4 +1,5 @@
 import streamlit as st
+from langchain_core.messages import AIMessage, ToolMessage
 
 
 class DisplayResultStreamlit:
@@ -23,3 +24,22 @@ class DisplayResultStreamlit:
                         msg = msg[-1]
                     with st.chat_message("assistant"):
                         st.write(msg.content)
+
+        elif usecase == "CHATBOT WITH WEB":
+            with st.chat_message("user"):
+                st.write(user_message)
+
+            for event in graph.stream({'messages': ("user", user_message)}):
+                for value in event.values():
+                    msgs = value.get('messages', [])
+                    if not isinstance(msgs, list):
+                        msgs = [msgs]
+                    for message in msgs:
+                        if isinstance(message, ToolMessage):
+                            with st.chat_message("assistant"):
+                                st.write("Tool Call Start")
+                                st.write(message.content)
+                                st.write("Tool Call End")
+                        elif isinstance(message, AIMessage) and message.content:
+                            with st.chat_message("assistant"):
+                                st.write(message.content)

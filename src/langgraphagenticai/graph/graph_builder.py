@@ -1,8 +1,9 @@
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import tools_condition
 from src.langgraphagenticai.state.state import State
-from src.langgraphagenticai.tools.search_tool import get_tools,create_tool_node
+from src.langgraphagenticai.tools.search_tool import get_tools, create_tool_node
 from src.langgraphagenticai.nodes.basic_chatbot_node import basic_chatbot_node
+from src.langgraphagenticai.nodes.chatbot_with_tool_node import chatbot_with_tool_node
 
 
 class GraphBuilder:
@@ -17,31 +18,27 @@ class GraphBuilder:
         self.graph_builder.add_edge(START, 'chatbot')
         self.graph_builder.add_edge('chatbot', END)
 
-        
-    
     def chatbot_with_tools_build_graph(self):
-        """Build chatbot woth tool integration"""
-        tools= get_tools()
+        """Build chatbot with tool integration."""
+        tools = get_tools()
         tool_node = create_tool_node(tools)
 
-        llm= self.llm
-        self.basic_chatbot_node = basic_chatbot_node(self.llm)
+        llm = self.llm
+        obj_chatbot_with_node = chatbot_with_tool_node(llm)
+        chatbot_node = obj_chatbot_with_node.create_chat_bot(tools)
 
-        # define chatbot node
+        self.graph_builder.add_node('chatbot', chatbot_node)
+        self.graph_builder.add_node('tools', tool_node)
 
-        self.graph_builder.add_node(name='chatbot',self.basic_chatbot_node.process)
-        self.graph_builder.add_node('tools',tool_node)
-
-        self.graph_builder.add_edge(START,'chatbot')
-        self.graph_builder.add_conditional_edges('chatbot',tools_condition)
-        self.graph_builder.add_edge('tools','chatbot')
-        self.graph_builder.add_edge('chatbot',END)
+        self.graph_builder.add_edge(START, 'chatbot')
+        self.graph_builder.add_conditional_edges('chatbot', tools_condition)
+        self.graph_builder.add_edge('tools', 'chatbot')
 
     def setup_graph(self, usecase: str):
         """Sets up and compiles the graph for the selected use case."""
         if usecase == 'Basic Chatbot':
             self.basic_chatbot_build_graph()
-        if usecase == 'CHATBOT WITH WEB':
+        elif usecase == 'CHATBOT WITH WEB':
             self.chatbot_with_tools_build_graph()
         else:
             raise ValueError(f"Unsupported usecase: {usecase}")

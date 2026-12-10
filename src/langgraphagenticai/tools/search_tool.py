@@ -9,7 +9,7 @@ def get_tools():
    return the list of tools to be used in the chatbot.
    
    """
-    tools=[TavilySearchResults(max_result=2)]
+    tools = [TavilySearchResults(max_results=2)]
     return tools
 
 
