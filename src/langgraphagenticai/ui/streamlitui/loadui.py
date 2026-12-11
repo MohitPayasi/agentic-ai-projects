@@ -28,7 +28,7 @@ class loadstreamlitui:
                     st.warning("Please provide api key")
 
             self.user_controls['Selected_Usecase'] = st.selectbox("Select Usecase", options=usecase_options)
-            if self.user_controls['Selected_Usecase'] == 'CHATBOT WITH WEB':
+            if self.user_controls['Selected_Usecase'] == 'CHATBOT WITH WEB' or  self.user_controls['Selected_Usecase'] == 'AI NEWS':
                 self.user_controls['TAVELY_API_KEY'] = st.session_state['TAVELY_API_KEY'] = st.text_input(
                     'Tavely API Key', type='password'
                 )
@@ -36,6 +36,13 @@ class loadstreamlitui:
                     st.warning("Please provide Tavely API Key")
                 else:
                     os.environ["TAVILY_API_KEY"] = self.user_controls['TAVELY_API_KEY']
+            if self.user_controls['Selected_Usecase']=='AI NEWS':
+                st.subheader('AI news explorer')
+                with st.sidebar:
+                    time_frame= st.selectbox('Select Time Frame',['Daily','Weekly','Monthly'], index=0)
+                if st.button('Fetch latest News',use_container_width=True):
+                    st.session_state.IsFetchButtonClicked = True
+                    st.session_state.timeframe=time_frame
                 
 
         return self.user_controls
