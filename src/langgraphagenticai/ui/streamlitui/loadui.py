@@ -30,8 +30,7 @@ class loadstreamlitui:
             self.user_controls['Selected_Usecase'] = st.selectbox("Select Usecase", options=usecase_options)
             if self.user_controls['Selected_Usecase'] == 'CHATBOT WITH WEB' or  self.user_controls['Selected_Usecase'] == 'AI NEWS':
                 self.user_controls['TAVELY_API_KEY'] = st.session_state['TAVELY_API_KEY'] = st.text_input(
-                    'Tavely API Key', type='password'
-                )
+                    'Tavely API Key', type='password')
                 if not self.user_controls['TAVELY_API_KEY']:
                     st.warning("Please provide Tavely API Key")
                 else:
